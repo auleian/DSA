@@ -39,6 +39,9 @@ func TestLongestCommonPrefix(t *testing.T){
 		{[]string{"flower", "flow"}, "flow"},
 		{[]string{"", "abc"}, ""},
 		{[]string{"abc", ""}, ""},
+		{[]string{"ab", "ab"}, "ab"},
+		{[]string{"abc", "axc"}, "a"},
+		{[]string{"abc", "abd", "abc"}, "ab"},
 	}
 
 	for _, tc := range tests {

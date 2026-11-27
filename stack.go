@@ -38,4 +38,6 @@ func maxDepth(s string) int {
 	return max
 }
 
-func removeOuterParentheses(s string) string
+func removeOuterParentheses(s string) string{
+	return ""
+}

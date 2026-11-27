@@ -53,4 +53,31 @@ func swap(arr []int) []int {
     return arr
 }
 
-func longestCommonPrefix(strs []string) string
+func longestCommonPrefix(strs []string) string{
+    ref := strs[0]
+    shortest := len(ref)
+
+    if len(strs) == 1 {
+        return ref
+    }
+
+    for i := 1; i < len(strs); i++ {
+        word := strs[i]
+        counter := 0
+        limit := min(len(ref), len(word))
+
+        for j := 0; j < limit; j++ {
+            if ref[j] != word[j] {
+                break
+            }
+
+            counter++
+        }
+
+        if counter < shortest {
+			shortest = counter
+		}
+    }
+
+    return ref[:shortest]
+}
