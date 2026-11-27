@@ -52,3 +52,5 @@ func swap(arr []int) []int {
 
     return arr
 }
+
+func longestCommonPrefix(strs []string) string

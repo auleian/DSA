@@ -24,3 +24,28 @@ func TestSwap(t *testing.T){
 	}
 
 }
+
+func TestLongestCommonPrefix(t *testing.T){
+	tests := []struct{
+		input []string
+		want string
+	}{
+		{[]string{"flower","flow","flight"}, "fl"},
+		{[]string{"abcd", "abed", "ebcd"}, ""},
+		{[]string{"dog","racecar","car"}, ""},
+		{[]string{"flow","flower"}, "flow"},
+		{[]string{"abcd","xbcd"}, ""},
+		{[]string{"abcd"}, "abcd"},
+		{[]string{"flower", "flow"}, "flow"},
+		{[]string{"", "abc"}, ""},
+		{[]string{"abc", ""}, ""},
+	}
+
+	for _, tc := range tests {
+		got := longestCommonPrefix(tc.input)
+		if got != tc.want {
+			t.Errorf("longestCommonPrefix(%q) = %q, want %q", tc.input, got, tc.want)
+		}
+	}
+}
+
