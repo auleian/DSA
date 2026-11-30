@@ -1,5 +1,10 @@
 package main 
 
+type ListNode struct {
+     Val int
+     Next *ListNode
+}
+
 //Naive approach
 func maxProfit(prices []int) int {
     results := []int{}
@@ -81,3 +86,5 @@ func longestCommonPrefix(strs []string) string{
 
     return ref[:shortest]
 }
+
+func mergeTwoLists(list1 *ListNode, list2 *ListNode) *ListNode
