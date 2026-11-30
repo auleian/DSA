@@ -106,3 +106,27 @@ func mergeTwoLists(list1 *ListNode, list2 *ListNode) *ListNode {
 
     return merged.Next
 }
+
+func removeDuplicates(nums []int) int {
+
+    if len(nums) ==  0 {
+        return 0
+    }
+
+    counter := 1
+    slow := 0
+
+    for i := 1; i < len(nums); i++ {
+        fast := i
+
+        if nums[slow] == nums[fast] {
+            continue
+        }else {
+            slow++
+            nums[slow] = nums[fast]
+            counter++
+        }
+    }
+
+    return counter   
+}
