@@ -52,3 +52,39 @@ func TestLongestCommonPrefix(t *testing.T){
 	}
 }
 
+func TestMergeTwoLists(t *testing.T) {
+    tests := []struct {
+        list1 []int
+        list2 []int
+        want  []int
+    }{
+        {[]int{1, 2, 3}, []int{2, 4, 6}, []int{1, 2, 2, 3, 4, 6}},
+        {[]int{1, 2}, []int{1, 2}, []int{1, 1, 2, 2}},
+        {[]int{5}, []int{5}, []int{5, 5}},
+        {[]int{}, []int{}, []int{}},
+        {[]int{1, 2, 3}, []int{}, []int{1, 2, 3}},
+        {[]int{}, []int{1, 2, 3}, []int{1, 2, 3}},
+    }
+
+    for _, tc := range tests {
+        list1 := build(tc.list1...)
+        list2 := build(tc.list2...)
+
+        merged := mergeTwoLists(list1, list2)
+        got := toSlice(merged)
+
+        if len(got) != len(tc.want) {
+            t.Errorf("mergeTwoLists(%v, %v) = %v, want %v",
+                tc.list1, tc.list2, got, tc.want)
+            continue
+        }
+
+        for i := range tc.want {
+            if got[i] != tc.want[i] {
+                t.Errorf("mergeTwoLists(%v, %v) = %v, want %v",
+                    tc.list1, tc.list2, got, tc.want)
+                break
+            }
+        }
+    }
+}
