@@ -132,14 +132,14 @@ func TestSearchInsert(t *testing.T) {
 		target int
 		want   int
 	}{
-		{[]int{1, 3, 5, 6}, 5, 2},  // Target exists
-		{[]int{1, 3, 5, 6}, 2, 1},  // Insert between elements
-		{[]int{1, 3, 5, 6}, 7, 4},  // Insert at the end
-		{[]int{1, 3, 5, 6}, 0, 0},  // Insert at the beginning
-		{[]int{1}, 1, 0},           // Single element, target exists
-		{[]int{1}, 2, 1},           // Single element, insert at end
-		{[]int{}, 5, 0},            // Empty array
-		{[]int{1, 3, 5, 6}, 4, 2},  // Between 3 and 5
+		{[]int{1, 3, 5, 6}, 5, 2},  
+		{[]int{1, 3, 5, 6}, 2, 1},  
+		{[]int{1, 3, 5, 6}, 7, 4},  
+		{[]int{1, 3, 5, 6}, 0, 0},  
+		{[]int{1}, 1, 0},           
+		{[]int{1}, 2, 1},           
+		{[]int{}, 5, 0},            
+		{[]int{1, 3, 5, 6}, 4, 2},  
 	}
 
 	for _, tc := range tests {
