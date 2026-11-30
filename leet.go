@@ -130,3 +130,27 @@ func removeDuplicates(nums []int) int {
 
     return counter   
 }
+
+func removeElement(nums []int, val int) int {
+    if len(nums) == 0 {
+        return 0
+    }
+
+    counter := 0
+    slow := -1
+
+    for i := 0; i < len(nums); i++ {
+        fast := i
+
+        if nums[fast] == val {
+            continue
+        }else{
+            slow++
+            nums[slow] = nums[fast]
+            counter++
+        }
+
+    }
+
+    return counter
+}
