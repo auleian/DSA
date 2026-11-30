@@ -88,3 +88,39 @@ func TestMergeTwoLists(t *testing.T) {
         }
     }
 }
+
+
+func TestRemoveDuplicates(t *testing.T) {
+    tests := []struct {
+        input []int
+        want  int
+        wantNums []int
+    }{
+        {[]int{1, 1, 2}, 2, []int{1, 2}},
+        {[]int{0, 0, 1, 1, 2, 2, 3}, 4, []int{0, 1, 2, 3}},
+        {[]int{1, 2, 3, 4}, 4, []int{1, 2, 3, 4}},
+        {[]int{5, 5, 5}, 1, []int{5}},
+        {[]int{1}, 1, []int{1}},
+        {[]int{}, 0, []int{}},
+    }
+
+    for _, tc := range tests {
+        nums := append([]int{}, tc.input...)
+
+        got := removeDuplicates(nums)
+
+        if got != tc.want {
+            t.Errorf("removeDuplicates(%v) = %d, want %d",
+                tc.input, got, tc.want)
+            continue
+        }
+
+        for i := 0; i < got; i++ {
+            if nums[i] != tc.wantNums[i] {
+                t.Errorf("removeDuplicates(%v) modified nums to %v, want %v",
+                    tc.input, nums[:got], tc.wantNums)
+                break
+            }
+        }
+    }
+}
