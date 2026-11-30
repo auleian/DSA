@@ -154,3 +154,16 @@ func removeElement(nums []int, val int) int {
 
     return counter
 }
+
+func searchInsert(nums []int, target int) int {
+    index := len(nums)
+
+    for i := 0; i < len(nums); i++ {
+        if nums[i] >= target {
+            index = i
+            return index
+        }
+    }
+
+    return index
+}
