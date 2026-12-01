@@ -167,3 +167,5 @@ func searchInsert(nums []int, target int) int {
 
     return index
 }
+
+func plusOne(digits []int) []int 
