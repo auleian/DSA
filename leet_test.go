@@ -153,3 +153,5 @@ func TestSearchInsert(t *testing.T) {
 		}
 	}
 }
+
+func TestPlusOne(t *testing.T)
